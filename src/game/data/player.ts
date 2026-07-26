@@ -8,7 +8,12 @@ export const playerData = {
     spawnY: 40,
     width: 32,
     height: 32,
-    idleFrames: [idle1, idle2, idle3, idle4]
+    animations: {
+        idle: {
+            frameSrcs: [idle1, idle2, idle3, idle4],
+            frameDurationMs: 150
+        }
+    }
 } as const;
 
 export type PlayerData = typeof playerData;

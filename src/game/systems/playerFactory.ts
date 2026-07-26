@@ -8,6 +8,8 @@ export function createPlayerFromData(data: PlayerData): Player {
         width: data.width,
         height: data.height,
         currentState: 'idle',
-        frameIndex: 0
+        frameIndex: 0,
+        currentAnimation: 'idle',
+        animationElapsed: 0
     }
 }
