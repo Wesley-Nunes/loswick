@@ -29,7 +29,7 @@ export default async function mountGame(
         // Load all animations defined in playerData and build a runtime map
         const animationsMap: Record<
             string,
-            { frames: HTMLImageElement[]; frameDurationMs: number }
+            { frames: HTMLImageElement[]; frameDurationMs: number; loop?: boolean }
         > = {};
         const animEntries = Object.entries(playerData.animations);
         for (const [key, spec] of animEntries) {
@@ -39,7 +39,8 @@ export default async function mountGame(
             const frames = await Promise.all(promises);
             animationsMap[key] = {
                 frames,
-                frameDurationMs: spec.frameDurationMs || 100
+                frameDurationMs: spec.frameDurationMs || 100,
+                loop: (spec as any).loop ?? true
             };
         }
 

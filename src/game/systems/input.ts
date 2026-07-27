@@ -15,6 +15,20 @@ export function attachInputListeners(player: RuntimePlayer): () => void {
             case 'KeyA':
                 player.moveLeft = true;
                 break;
+            case 'KeyJ':
+            case 'Space':
+                // trigger attack if not already attacking and cooldown elapsed
+                if (player.currentState !== 'attack' && player.attackCooldownRemaining <= 0) {
+                    player.currentState = 'attack';
+                    player.currentAnimation = 'attack';
+                    player.frameIndex = 0;
+                    player.animationElapsed = 0;
+                    player.attackCooldownRemaining = player.attackCooldownMs;
+                    // prevent movement during attack
+                    player.moveLeft = false;
+                    player.moveRight = false;
+                }
+                break;
             default:
                 break;
         }

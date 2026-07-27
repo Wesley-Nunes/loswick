@@ -28,7 +28,14 @@ export type PlayerMovement = {
 };
 
 /** Runtime player includes animation + movement fields. */
-export type RuntimePlayer = Player & PlayerMovement;
+export type RuntimePlayer = Player & PlayerMovement & {
+    /** attack cooldown config (ms) */
+    attackCooldownMs: number;
+    /** remaining cooldown time (ms) */
+    attackCooldownRemaining: number;
+    /** optional vertical velocity (present in future) */
+    vy?: number;
+};
 
 export type PlayerData = {
     spawnX: number;
@@ -38,8 +45,5 @@ export type PlayerData = {
     /**
      * Map of animation key to animation spec (frame sources and duration per frame).
      */
-    animations: Record<
-        string,
-        { frameSrcs: string[]; frameDurationMs: number }
-    >;
+    animations: Record<string, { frameSrcs: string[]; frameDurationMs: number; loop?: boolean }>;
 };

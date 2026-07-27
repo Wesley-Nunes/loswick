@@ -5,7 +5,44 @@ import type { RuntimeEnvironment } from '../types/environment.type';
 type AnimationRuntime = {
     frames: HTMLImageElement[];
     frameDurationMs: number;
+    loop?: boolean;
 };
+
+// Advance player's animation by deltaMs. Returns true if a non-looping
+// animation has completed (held last frame for its duration).
+export function advancePlayerAnimation(
+    player: RuntimePlayer,
+    anim: AnimationRuntime,
+    deltaMs: number
+): boolean {
+    player.animationElapsed += deltaMs;
+    const dur = anim.frameDurationMs || 100;
+    const framesToAdvance = Math.floor(player.animationElapsed / dur);
+
+    if (framesToAdvance > 0) {
+        if (anim.loop ?? true) {
+            player.frameIndex = (player.frameIndex + framesToAdvance) % anim.frames.length;
+            player.animationElapsed = player.animationElapsed % dur;
+        } else {
+            const newIndex = Math.min(player.frameIndex + framesToAdvance, anim.frames.length - 1);
+            const reachedLast = newIndex === anim.frames.length - 1;
+            player.frameIndex = newIndex;
+            if (!reachedLast) {
+                player.animationElapsed = player.animationElapsed % dur;
+            }
+        }
+    }
+
+    // For non-looping animations, consider completed when last frame has
+    // been displayed for at least its duration.
+    if (!(anim.loop ?? true)) {
+        if (player.frameIndex === anim.frames.length - 1 && player.animationElapsed >= dur) {
+            return true;
+        }
+    }
+
+    return false;
+}
 
 /**
  * startGameLoop now accepts optional environment runtimes and a renderer.
@@ -45,8 +82,15 @@ export function startGameLoop(
             }
         }
 
-        // Horizontal movement per-spec: set vx to ±3 or 0
-        if (player.moveRight && !player.moveLeft) {
+        // Decrement attack cooldown timer
+        if (player.attackCooldownRemaining > 0) {
+            player.attackCooldownRemaining = Math.max(0, player.attackCooldownRemaining - deltaMs);
+        }
+
+        // Horizontal movement per-spec: set vx to ±3 or 0, but block during attack
+        if (player.currentState === 'attack') {
+            player.vx = 0;
+        } else if (player.moveRight && !player.moveLeft) {
             player.vx = 3;
         } else if (player.moveLeft && !player.moveRight) {
             player.vx = -3;
@@ -69,12 +113,15 @@ export function startGameLoop(
 
         const anim = animationsMap[player.currentAnimation];
         if (anim && anim.frames.length > 0) {
-            // advance animation based on elapsed time
-            player.animationElapsed += deltaMs;
-            const dur = anim.frameDurationMs || 100;
-            while (player.animationElapsed >= dur) {
-                player.animationElapsed -= dur;
-                player.frameIndex = (player.frameIndex + 1) % anim.frames.length;
+            // advance animation; detect completion for non-looping animations
+            const completed = advancePlayerAnimation(player, anim, deltaMs);
+
+            // if attack animation finished, return player to idle
+            if (completed && player.currentState === 'attack') {
+                player.currentState = 'idle';
+                player.currentAnimation = 'idle';
+                player.frameIndex = 0;
+                player.animationElapsed = 0;
             }
 
             const img = anim.frames[player.frameIndex];
