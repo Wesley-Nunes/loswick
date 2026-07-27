@@ -1,9 +1,15 @@
 import { playerData } from './game/data/player';
+import { environmentData } from './game/data/environment';
 import { loadImage } from './game/systems/loadImage';
 import { renderImage } from './game/systems/renderImage';
 import { createPlayerFromData } from './game/systems/playerFactory';
 import { startGameLoop } from './game/systems/gameLoop';
 import { attachInputListeners } from './game/systems/input';
+import {
+    createRuntimeEnvironments,
+    loadEnvironmentImages,
+    renderEnvironments
+} from './game/systems/environment';
 
 /**
  * Mounts the minimal game by delegating loading and rendering to systems.
@@ -38,17 +44,23 @@ export default async function mountGame(
 
         const player = createPlayerFromData(playerData);
 
+        // Prepare environment runtime objects and load their images.
+        const envRuntimes = createRuntimeEnvironments(environmentData);
+        await loadEnvironmentImages(envRuntimes, loadImage);
+
         // Attach input listeners for horizontal movement (scenario 1).
         // Cleanup function is returned but omitted in this minimal scaffold.
         attachInputListeners(player);
 
-        // Start the game loop with the animations runtime map
+        // Start the game loop with the animations runtime map and env render step
         const runner = startGameLoop(
             ctx,
             canvas,
             player,
             animationsMap,
-            renderImage
+            renderImage,
+            envRuntimes,
+            renderEnvironments
         );
         void runner;
     } catch (err) {

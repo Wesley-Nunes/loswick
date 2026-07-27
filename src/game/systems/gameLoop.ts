@@ -1,17 +1,28 @@
 import type { RuntimePlayer } from '../types/player.type';
 import type { RenderImage } from '../types/renderImage.type';
+import type { RuntimeEnvironment } from '../types/environment.type';
 
 type AnimationRuntime = {
     frames: HTMLImageElement[];
     frameDurationMs: number;
 };
 
+/**
+ * startGameLoop now accepts optional environment runtimes and a renderer.
+ * If provided, environments are rendered each frame before the player.
+ */
 export function startGameLoop(
     ctx: CanvasRenderingContext2D,
     canvas: HTMLCanvasElement,
     player: RuntimePlayer,
     animationsMap: Record<string, AnimationRuntime>,
-    renderImage: RenderImage
+    renderImage: RenderImage,
+    envs?: RuntimeEnvironment[],
+    renderEnvironments?: (
+        ctx: CanvasRenderingContext2D,
+        envs: RuntimeEnvironment[],
+        renderImage: RenderImage
+    ) => void
 ): { stop: () => void } {
     let rafId: number | null = null;
     let lastTime = 0;
@@ -22,6 +33,16 @@ export function startGameLoop(
         lastTime = timestamp;
 
         ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        // Render environment layer if available
+        if (envs && renderEnvironments) {
+            try {
+                renderEnvironments(ctx, envs, renderImage);
+            } catch (err) {
+                // eslint-disable-next-line no-console
+                console.error('Error rendering environments:', err);
+            }
+        }
 
         // Horizontal movement per-spec: set vx to ±3 or 0
         if (player.moveRight && !player.moveLeft) {
@@ -42,19 +63,11 @@ export function startGameLoop(
             const dur = anim.frameDurationMs || 100;
             while (player.animationElapsed >= dur) {
                 player.animationElapsed -= dur;
-                player.frameIndex =
-                    (player.frameIndex + 1) % anim.frames.length;
+                player.frameIndex = (player.frameIndex + 1) % anim.frames.length;
             }
 
             const img = anim.frames[player.frameIndex];
-            renderImage(
-                ctx,
-                img,
-                player.x,
-                player.y,
-                player.width,
-                player.height
-            );
+            renderImage(ctx, img, player.x, player.y, player.width, player.height);
         }
 
         rafId = requestAnimationFrame(loop);
