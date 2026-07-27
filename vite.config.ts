@@ -6,5 +6,9 @@ export default defineConfig({
         alias: {
             '@assets': path.resolve(import.meta.dirname, 'src/assets')
         }
+    },
+    test: {
+        environment: 'happy-dom',
+        globals: true
     }
 });

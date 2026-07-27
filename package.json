@@ -4,14 +4,17 @@
     "private": true,
     "scripts": {
         "dev": "vite",
+        "test": "vitest",
         "build": "vite build",
         "preview": "vite preview",
         "format": "prettier --write ."
     },
     "devDependencies": {
         "@types/node": "^26.1.1",
+        "happy-dom": "^20.11.1",
         "prettier": "3.9.6",
         "typescript": "~6.0.2",
-        "vite": "^8.1.5"
+        "vite": "^8.1.5",
+        "vitest": "^4.1.10"
     }
 }
