@@ -1,14 +1,27 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
-    <title>loswick</title>
-  </head>
-  <body>
-    <div id="app">
-      <canvas id="canvas"></canvas>
-    </div>
-    <script type="module" src="/src/main.ts"></script>
-  </body>
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+        <title>loswick</title>
+    </head>
+    <body>
+        <div
+            id="app"
+            style="
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                height: 98dvh;
+                width: 98dvw;
+            "
+        >
+            <canvas
+                id="canvas"
+                style="width: 900px; height: 450px; image-rendering: pixelated"
+            >
+            </canvas>
+        </div>
+        <script type="module" src="/src/main.ts"></script>
+    </body>
 </html>

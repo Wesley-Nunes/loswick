@@ -22,7 +22,6 @@ export function startGameLoop(
         lastTime = timestamp;
 
         ctx.clearRect(0, 0, canvas.width, canvas.height);
-        ctx.imageSmoothingEnabled = false;
 
         const anim = animationsMap[player.currentAnimation];
         if (anim && anim.frames.length > 0) {

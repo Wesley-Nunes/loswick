@@ -15,9 +15,7 @@ export default async function mountGame(
     if (!ctx) {
         throw new Error('Canvas 2D context not available');
     }
-
-    if (canvas.width === 0) canvas.width = 900;
-    if (canvas.height === 0) canvas.height = 450;
+    ctx.imageSmoothingEnabled = false;
 
     try {
         // Load all animations defined in playerData and build a runtime map
