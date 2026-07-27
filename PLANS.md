@@ -29,12 +29,12 @@ This file serves as the central planning document:
 
 ### Core Game Features
 
-| Feature                                                                       | Status        | Scenarios Total | Scenarios Completed |
-| ----------------------------------------------------------------------------- | ------------- | --------------- | ------------------- |
-| [Player Character Rendering](./docs/specs/player-character-rendering.feature) | [IN PROGRESS] | [2]             | [0]                 |
-| [Physics, Gravity, Jumping & Horizontal Movement]                             | [PLANNED]     | [N]             | [0]                 |
-| [Melee Attack with Hitbox Spawning]                                           | [PLANNED]     | [N]             | [0]                 |
-| [Destructible Test Dummy]                                                     | [PLANNED]     | [N]             | [0]                 |
+| Feature                                                                       | Status    | Scenarios Total | Scenarios Completed |
+| ----------------------------------------------------------------------------- | --------- | --------------- | ------------------- |
+| [Player Character Rendering](./docs/specs/player-character-rendering.feature) | [DONE]    | [2]             | [2]                 |
+| [Physics, Gravity, Jumping & Horizontal Movement]                             | [PLANNED] | [N]             | [0]                 |
+| [Melee Attack with Hitbox Spawning]                                           | [PLANNED] | [N]             | [0]                 |
+| [Destructible Test Dummy]                                                     | [PLANNED] | [N]             | [0]                 |
 
 ---
 
