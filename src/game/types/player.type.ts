@@ -35,6 +35,10 @@ export type RuntimePlayer = Player & PlayerMovement & {
     attackCooldownRemaining: number;
     /** optional vertical velocity (present in future) */
     vy?: number;
+    /** facing direction for hitbox placement */
+    facing: 'left' | 'right';
+    /** per-attack set of already-hit target ids */
+    _hitTargets?: Set<string>;
 };
 
 export type PlayerData = {

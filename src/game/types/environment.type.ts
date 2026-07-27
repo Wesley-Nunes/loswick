@@ -17,6 +17,9 @@ export type EnvironmentData = {
 
 export type RuntimeEnvironment = EnvironmentData & {
     img: HTMLImageElement | null
+    // optional gameplay fields
+    hp?: number
+    destroyed?: boolean
 }
 
 // compute AABB for an environment using its center coords and optional collider

@@ -1,6 +1,7 @@
 import type { RuntimePlayer } from '../types/player.type';
 import type { RenderImage } from '../types/renderImage.type';
 import type { RuntimeEnvironment } from '../types/environment.type';
+import { processAttackHitboxes } from './attackHitbox'
 
 type AnimationRuntime = {
     frames: HTMLImageElement[];
@@ -114,7 +115,16 @@ export function startGameLoop(
         const anim = animationsMap[player.currentAnimation];
         if (anim && anim.frames.length > 0) {
             // advance animation; detect completion for non-looping animations
+
             const completed = advancePlayerAnimation(player, anim, deltaMs);
+
+            // process attack hitboxes on the attack frame
+            try {
+                if (envs) processAttackHitboxes(player, envs)
+            } catch (err) {
+                // eslint-disable-next-line no-console
+                console.error('Error processing attack hitboxes:', err)
+            }
 
             // if attack animation finished, return player to idle
             if (completed && player.currentState === 'attack') {

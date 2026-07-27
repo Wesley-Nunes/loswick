@@ -32,9 +32,30 @@ export function renderEnvironments(
     renderImage: RenderImage
 ): void {
     for (const env of envs) {
+        // skip destroyed environments
+        if (env.destroyed) continue
         if (!env.img) continue
         renderImage(ctx, env.img, env.x, env.y, env.width, env.height)
     }
+}
+
+export function isDamageable(env: RuntimeEnvironment): boolean {
+    return typeof env.hp === 'number' && !env.destroyed
+}
+
+/**
+ * Apply integer damage to an environment. Returns true if the target was destroyed.
+ */
+export function applyDamageToEnvironment(env: RuntimeEnvironment, damage: number): boolean {
+    if (typeof env.hp !== 'number') return false
+    env.hp -= damage
+    if (env.hp <= 0) {
+        env.destroyed = true
+        // drop the image reference so it no longer renders
+        env.img = null
+        return true
+    }
+    return false
 }
 
 // AABB helper (duplicate for simple import convenience)

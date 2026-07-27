@@ -19,6 +19,9 @@ export function createPlayerFromData(data: PlayerData): RuntimePlayer {
         ,
         // attack timing defaults
         attackCooldownMs: 300,
-        attackCooldownRemaining: 0
+        attackCooldownRemaining: 0,
+        // facing and per-attack hit tracking
+        facing: 'right',
+        _hitTargets: new Set<string>()
     };
 }

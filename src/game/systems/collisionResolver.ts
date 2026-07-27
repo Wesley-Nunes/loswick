@@ -23,6 +23,8 @@ export function resolvePlayerEnvironmentCollisions(
     envs: RuntimeEnvironment[]
 ): void {
     for (const env of envs) {
+        // ignore destroyed objects
+        if (env.destroyed) continue
         const pa = getPlayerAABB(player)
         const ea = getEnvironmentAABB(env)
 
@@ -50,4 +52,3 @@ export function resolvePlayerEnvironmentCollisions(
 }
 
 export default { getPlayerAABB, resolvePlayerEnvironmentCollisions }
-

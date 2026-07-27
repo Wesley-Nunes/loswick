@@ -15,7 +15,9 @@ export const environmentData: EnvironmentData[] = [
         height: 64,
         src: tree,
         // placeholder collider slightly inset from sprite bounds
-        collider: { xOffset: 0, yOffset: 8, w: 40, h: 56 }
+        collider: { xOffset: 0, yOffset: 8, w: 40, h: 56 },
+        // make this environment damageable for testing (hp integer)
+        hp: 2
     }
 ];
 

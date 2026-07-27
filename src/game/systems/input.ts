@@ -10,10 +10,12 @@ export function attachInputListeners(player: RuntimePlayer): () => void {
             case 'ArrowRight':
             case 'KeyD':
                 player.moveRight = true;
+                player.facing = 'right';
                 break;
             case 'ArrowLeft':
             case 'KeyA':
                 player.moveLeft = true;
+                player.facing = 'left';
                 break;
             case 'KeyJ':
             case 'Space':
@@ -27,6 +29,8 @@ export function attachInputListeners(player: RuntimePlayer): () => void {
                     // prevent movement during attack
                     player.moveLeft = false;
                     player.moveRight = false;
+                    // clear per-attack hit tracking
+                    if (player._hitTargets) player._hitTargets.clear();
                 }
                 break;
             default:
