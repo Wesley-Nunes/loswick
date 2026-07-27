@@ -56,6 +56,10 @@ npm run format # Prettier
 
 ---
 
+## Design & Architecture
+
+Before writing any new code or proposing architectural changes, you **must** use the `read_file` tool to read `./docs/design-and-architecture.md` to ensure your solution aligns with our existing patterns.
+
 ## Code Style and Conventions
 
 ### TypeScript Strictness
@@ -65,6 +69,8 @@ npm run format # Prettier
 - **Prefer `type` over `interface`** for defining object shapes and unions.
 - **Avoid `any` and `unknown`** – always create the correct type or, if uncertain, add a `TODO` comment and ask for guidance. Do not leave untyped code.
 - Use type guards and assertion functions where appropriate.
+- Prefer async/await for promise handling and use try/catch for error management instead of chaining `.then()`/`.catch()`; this improves readability and aligns with the project's explicit error-handling style.
+- The types file must have `.type` in its name for better searchability.
 
 ### Naming
 
