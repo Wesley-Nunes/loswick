@@ -3,6 +3,7 @@ import { loadImage } from './game/systems/loadImage';
 import { renderImage } from './game/systems/renderImage';
 import { createPlayerFromData } from './game/systems/playerFactory';
 import { startGameLoop } from './game/systems/gameLoop';
+import { attachInputListeners } from './game/systems/input';
 
 /**
  * Mounts the minimal game by delegating loading and rendering to systems.
@@ -36,6 +37,10 @@ export default async function mountGame(
         }
 
         const player = createPlayerFromData(playerData);
+
+        // Attach input listeners for horizontal movement (scenario 1).
+        // Cleanup function is returned but omitted in this minimal scaffold.
+        attachInputListeners(player);
 
         // Start the game loop with the animations runtime map
         const runner = startGameLoop(

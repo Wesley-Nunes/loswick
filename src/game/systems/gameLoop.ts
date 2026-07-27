@@ -1,4 +1,4 @@
-import type { Player } from '../types/player.type';
+import type { RuntimePlayer } from '../types/player.type';
 import type { RenderImage } from '../types/renderImage.type';
 
 type AnimationRuntime = {
@@ -9,7 +9,7 @@ type AnimationRuntime = {
 export function startGameLoop(
     ctx: CanvasRenderingContext2D,
     canvas: HTMLCanvasElement,
-    player: Player,
+    player: RuntimePlayer,
     animationsMap: Record<string, AnimationRuntime>,
     renderImage: RenderImage
 ): { stop: () => void } {
@@ -22,6 +22,18 @@ export function startGameLoop(
         lastTime = timestamp;
 
         ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        // Horizontal movement per-spec: set vx to ±3 or 0
+        if (player.moveRight && !player.moveLeft) {
+            player.vx = 3;
+        } else if (player.moveLeft && !player.moveRight) {
+            player.vx = -3;
+        } else {
+            player.vx = 0;
+        }
+
+        // Apply horizontal movement per frame
+        player.x += player.vx;
 
         const anim = animationsMap[player.currentAnimation];
         if (anim && anim.frames.length > 0) {

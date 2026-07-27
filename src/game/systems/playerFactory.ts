@@ -1,7 +1,7 @@
-import type { Player } from '../types/player.type';
+import type { RuntimePlayer } from '../types/player.type';
 import type { PlayerData } from '../data/player';
 
-export function createPlayerFromData(data: PlayerData): Player {
+export function createPlayerFromData(data: PlayerData): RuntimePlayer {
     return {
         x: data.spawnX,
         y: data.spawnY,
@@ -10,6 +10,11 @@ export function createPlayerFromData(data: PlayerData): Player {
         currentState: 'idle',
         frameIndex: 0,
         currentAnimation: 'idle',
-        animationElapsed: 0
+        animationElapsed: 0,
+
+        // movement defaults for scenario 1
+        vx: 0,
+        moveLeft: false,
+        moveRight: false
     };
 }

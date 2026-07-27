@@ -9,14 +9,6 @@ export type Player = {
     height: number;
     currentState: 'idle' | 'walk' | 'attack';
     frameIndex: number;
-};
-export type Player = {
-    x: number;
-    y: number;
-    width: number;
-    height: number;
-    currentState: 'idle' | 'walk' | 'attack';
-    frameIndex: number;
     /**
      * The currently playing animation key (e.g. 'idle').
      */
@@ -26,6 +18,17 @@ export type Player = {
      */
     animationElapsed: number;
 };
+
+// Minimal movement fields required for horizontal movement scenario
+export type PlayerMovement = {
+    /** horizontal velocity in pixels per frame (spec: ±3 or 0) */
+    vx: number;
+    moveLeft: boolean;
+    moveRight: boolean;
+};
+
+/** Runtime player includes animation + movement fields. */
+export type RuntimePlayer = Player & PlayerMovement;
 
 export type PlayerData = {
     spawnX: number;
