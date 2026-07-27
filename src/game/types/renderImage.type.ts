@@ -5,4 +5,4 @@ export type RenderImage = (
     centerY: number,
     width: number,
     height: number
-) => void
+) => void;
