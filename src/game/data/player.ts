@@ -17,8 +17,7 @@ export const playerData = {
         idle: {
             frameSrcs: [idle1, idle2, idle3, idle4],
             frameDurationMs: 150
-        }
-        ,
+        },
         attack: {
             frameSrcs: [atk1, atk2, atk3, atk4, atk5],
             frameDurationMs: 80,

@@ -20,7 +20,10 @@ export function attachInputListeners(player: RuntimePlayer): () => void {
             case 'KeyJ':
             case 'Space':
                 // trigger attack if not already attacking and cooldown elapsed
-                if (player.currentState !== 'attack' && player.attackCooldownRemaining <= 0) {
+                if (
+                    player.currentState !== 'attack' &&
+                    player.attackCooldownRemaining <= 0
+                ) {
                     player.currentState = 'attack';
                     player.currentAnimation = 'attack';
                     player.frameIndex = 0;
