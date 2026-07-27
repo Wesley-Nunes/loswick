@@ -1,5 +1,5 @@
-import tree from '@assets/images/environment/tree.png'
-import type { EnvironmentData } from '../types/environment.type'
+import tree from '@assets/images/environment/tree.png';
+import type { EnvironmentData } from '../types/environment.type';
 
 export const environmentData: EnvironmentData[] = [
     // Position the tree just to the right of the player's spawn so it
@@ -9,7 +9,7 @@ export const environmentData: EnvironmentData[] = [
     // Left edge = player's right edge (26), so center x = 26 + 48/2 = 50.
     {
         id: 'tree-1',
-        x: 50,
+        x: 80,
         y: 40,
         width: 48,
         height: 64,
@@ -17,8 +17,8 @@ export const environmentData: EnvironmentData[] = [
         // placeholder collider slightly inset from sprite bounds
         collider: { xOffset: 0, yOffset: 8, w: 40, h: 56 }
     }
-]
+];
 
-export type { EnvironmentData }
+export type { EnvironmentData };
 
-export default environmentData
+export default environmentData;

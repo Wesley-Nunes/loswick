@@ -22,7 +22,8 @@ export function startGameLoop(
         ctx: CanvasRenderingContext2D,
         envs: RuntimeEnvironment[],
         renderImage: RenderImage
-    ) => void
+    ) => void,
+    resolveCollisions?: (player: RuntimePlayer, envs?: RuntimeEnvironment[]) => void
 ): { stop: () => void } {
     let rafId: number | null = null;
     let lastTime = 0;
@@ -55,6 +56,16 @@ export function startGameLoop(
 
         // Apply horizontal movement per frame
         player.x += player.vx;
+
+        // Resolve collisions against environment colliders if provided
+        if (envs && resolveCollisions) {
+            try {
+                resolveCollisions(player, envs)
+            } catch (err) {
+                // eslint-disable-next-line no-console
+                console.error('Error resolving collisions:', err)
+            }
+        }
 
         const anim = animationsMap[player.currentAnimation];
         if (anim && anim.frames.length > 0) {

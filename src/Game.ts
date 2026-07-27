@@ -10,6 +10,7 @@ import {
     loadEnvironmentImages,
     renderEnvironments
 } from './game/systems/environment';
+import { resolvePlayerEnvironmentCollisions } from './game/systems/collisionResolver';
 
 /**
  * Mounts the minimal game by delegating loading and rendering to systems.
@@ -60,7 +61,8 @@ export default async function mountGame(
             animationsMap,
             renderImage,
             envRuntimes,
-            renderEnvironments
+            renderEnvironments,
+            resolvePlayerEnvironmentCollisions
         );
         void runner;
     } catch (err) {
