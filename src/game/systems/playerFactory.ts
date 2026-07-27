@@ -15,8 +15,7 @@ export function createPlayerFromData(data: PlayerData): RuntimePlayer {
         // movement defaults for scenario 1
         vx: 0,
         moveLeft: false,
-        moveRight: false
-        ,
+        moveRight: false,
         // attack timing defaults
         attackCooldownMs: 300,
         attackCooldownRemaining: 0,

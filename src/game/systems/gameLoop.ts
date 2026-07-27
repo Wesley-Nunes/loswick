@@ -1,7 +1,7 @@
 import type { RuntimePlayer } from '../types/player.type';
 import type { RenderImage } from '../types/renderImage.type';
 import type { RuntimeEnvironment } from '../types/environment.type';
-import { processAttackHitboxes } from './attackHitbox'
+import { processAttackHitboxes } from './attackHitbox';
 
 type AnimationRuntime = {
     frames: HTMLImageElement[];
@@ -22,10 +22,14 @@ export function advancePlayerAnimation(
 
     if (framesToAdvance > 0) {
         if (anim.loop ?? true) {
-            player.frameIndex = (player.frameIndex + framesToAdvance) % anim.frames.length;
+            player.frameIndex =
+                (player.frameIndex + framesToAdvance) % anim.frames.length;
             player.animationElapsed = player.animationElapsed % dur;
         } else {
-            const newIndex = Math.min(player.frameIndex + framesToAdvance, anim.frames.length - 1);
+            const newIndex = Math.min(
+                player.frameIndex + framesToAdvance,
+                anim.frames.length - 1
+            );
             const reachedLast = newIndex === anim.frames.length - 1;
             player.frameIndex = newIndex;
             if (!reachedLast) {
@@ -37,7 +41,10 @@ export function advancePlayerAnimation(
     // For non-looping animations, consider completed when last frame has
     // been displayed for at least its duration.
     if (!(anim.loop ?? true)) {
-        if (player.frameIndex === anim.frames.length - 1 && player.animationElapsed >= dur) {
+        if (
+            player.frameIndex === anim.frames.length - 1 &&
+            player.animationElapsed >= dur
+        ) {
             return true;
         }
     }
@@ -61,7 +68,10 @@ export function startGameLoop(
         envs: RuntimeEnvironment[],
         renderImage: RenderImage
     ) => void,
-    resolveCollisions?: (player: RuntimePlayer, envs?: RuntimeEnvironment[]) => void
+    resolveCollisions?: (
+        player: RuntimePlayer,
+        envs?: RuntimeEnvironment[]
+    ) => void
 ): { stop: () => void } {
     let rafId: number | null = null;
     let lastTime = 0;
@@ -85,7 +95,10 @@ export function startGameLoop(
 
         // Decrement attack cooldown timer
         if (player.attackCooldownRemaining > 0) {
-            player.attackCooldownRemaining = Math.max(0, player.attackCooldownRemaining - deltaMs);
+            player.attackCooldownRemaining = Math.max(
+                0,
+                player.attackCooldownRemaining - deltaMs
+            );
         }
 
         // Horizontal movement per-spec: set vx to ±3 or 0, but block during attack
@@ -105,10 +118,10 @@ export function startGameLoop(
         // Resolve collisions against environment colliders if provided
         if (envs && resolveCollisions) {
             try {
-                resolveCollisions(player, envs)
+                resolveCollisions(player, envs);
             } catch (err) {
                 // eslint-disable-next-line no-console
-                console.error('Error resolving collisions:', err)
+                console.error('Error resolving collisions:', err);
             }
         }
 
@@ -120,10 +133,10 @@ export function startGameLoop(
 
             // process attack hitboxes on the attack frame
             try {
-                if (envs) processAttackHitboxes(player, envs)
+                if (envs) processAttackHitboxes(player, envs);
             } catch (err) {
                 // eslint-disable-next-line no-console
-                console.error('Error processing attack hitboxes:', err)
+                console.error('Error processing attack hitboxes:', err);
             }
 
             // if attack animation finished, return player to idle
@@ -135,7 +148,14 @@ export function startGameLoop(
             }
 
             const img = anim.frames[player.frameIndex];
-            renderImage(ctx, img, player.x, player.y, player.width, player.height);
+            renderImage(
+                ctx,
+                img,
+                player.x,
+                player.y,
+                player.width,
+                player.height
+            );
         }
 
         rafId = requestAnimationFrame(loop);
