@@ -1,5 +1,5 @@
-import type { Player } from '../types/player.type'
-import type { PlayerData } from '../data/player'
+import type { Player } from '../types/player.type';
+import type { PlayerData } from '../data/player';
 
 export function createPlayerFromData(data: PlayerData): Player {
     return {
@@ -11,5 +11,5 @@ export function createPlayerFromData(data: PlayerData): Player {
         frameIndex: 0,
         currentAnimation: 'idle',
         animationElapsed: 0
-    }
+    };
 }

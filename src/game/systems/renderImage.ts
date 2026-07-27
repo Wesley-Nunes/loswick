@@ -1,4 +1,4 @@
-import type { RenderImage } from "../types/renderImage.type";
+import type { RenderImage } from '../types/renderImage.type';
 
 export const renderImage: RenderImage = (
     ctx,
@@ -6,7 +6,7 @@ export const renderImage: RenderImage = (
     centerX,
     centerY,
     width,
-    height,
+    height
 ): void => {
     const drawX = centerX - width / 2;
     const drawY = centerY - height / 2;
